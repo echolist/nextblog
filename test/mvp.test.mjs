@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8');
+test('security has no credential fallbacks',()=>{const jwt=read('lib/jwt.ts'), seed=read('prisma/seed.ts'), env=read('.env.example'); assert.doesNotMatch(jwt,/\|\|\s*['\"]secret/); assert.match(jwt,/AUTH_SECRET/); assert.match(seed,/throw new Error\(['\"]ADMIN_PASSWORD/); assert.doesNotMatch(env,/ADMIN_PASSWORD\s*=\s*["']?(change-me|[^"'\s]{8,})/);});
+test('schema models approved publishing and theme fields',()=>{const s=read('prisma/schema.prisma'); for(const x of ['imageUrl','enum PageStatus','publishedAt','scheduledAt','headerText','homeHeadline','homeSubtitle','homeCtaLabel','homeCtaUrl'])assert.match(s,new RegExp(x)); assert.ok(fs.readdirSync('prisma/migrations').length);});
+test('dashboard CRUD routes and reusable components exist',()=>{for(const p of ['app/api/posts/[id]/route.ts','app/api/pages/[id]/route.ts','app/api/categories/route.ts','app/api/menu/route.ts','app/dashboard/posts/[id]/page.tsx','app/dashboard/pages/[id]/page.tsx','components/ui/button.tsx','components/ui/dialog.tsx'])assert.ok(fs.existsSync(p),p);});
+test('home search bounds page and encodes q',()=>{const x=read('app/page.tsx');assert.match(x,/Number\.isInteger/);assert.match(x,/encodeURIComponent/);});

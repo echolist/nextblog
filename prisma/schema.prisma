@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(AUTHOR)
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  AUTHOR
+}
+
+model Settings {
+  id              String @id @default("default")
+  siteTitle       String @default("Next Blog")
+  siteDescription String @default("")
+  primaryColor    String @default("#0066cc")
+  secondaryColor  String @default("#666666")
+  headerText      String @default("<div style=\"display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;\"><span style=\"font-weight:600;color:var(--primary);\">📢 Pengumuman:</span><span>Selamat datang di blog kami! Terima kasih telah berkunjung.</span></div>")
+  footerText      String @default("<div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid #e5e7eb;\"><div style=\"display:flex;gap:1.5rem;flex-wrap:wrap;\"><a href=\"/\" style=\"color:#6b7280;\">Beranda</a><a href=\"/category/general\" style=\"color:#6b7280;\">Artikel</a><a href=\"#\" style=\"color:#6b7280;\">Tentang</a><a href=\"#\" style=\"color:#6b7280;\">Kontak</a></div><div style=\"color:#6b7280;font-size:0.875rem;\">© {year} {siteTitle}. Hak cipta dilindungi.</div></div>")
+  headerStyle     String @default("default")
+  homeHeadline    String @default("Blog")
+  homeSubtitle    String @default("")
+  homeCtaLabel    String @default("Read")
+  homeCtaUrl      String @default("#posts")
+  siteKeywords    String @default("")
+  siteCanonical   String @default("")
+  siteOgTitle     String @default("")
+  siteOgDescription String @default("")
+  siteOgImage     String @default("")
+  adsenseCode     String @default("")
+  siteLanguage    String @default("en")
+  heroMediaUrl    String @default("")
+  heroMediaType   String @default("image")
+  heroOverlayOpacity Float @default(0.5)
+  updatedAt       DateTime @updatedAt
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  posts Post[]
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  content   String
+  excerpt   String?
+  imageUrl  String?
+  metaDescription String?
+  keywords String?
+  canonicalUrl String?
+  ogTitle String?
+  ogDescription String?
+  ogImage String?
+  status    PostStatus @default(DRAFT)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  categoryId String?
+  category  Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  publishedAt DateTime?
+  scheduledAt DateTime?
+  viewCount Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+}
+
+model Page {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  content   String
+  metaDescription String?
+  keywords String?
+  canonicalUrl String?
+  ogTitle String?
+  ogDescription String?
+  ogImage String?
+  status    PageStatus @default(DRAFT)
+  publishedAt DateTime?
+  scheduledAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum PageStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+}
+
+model MenuItem {
+  id    String @id @default(cuid())
+  label String
+  url   String
+  order Int    @default(0)
+  target MenuItem? @relation("parent", fields: [parentId], references: [id], onDelete: Cascade)
+  parentId String?
+  children MenuItem[] @relation("parent")
+}
