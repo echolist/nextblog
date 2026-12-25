@@ -20,19 +20,23 @@ function tcpProbe(host: string, port: number, timeoutMs = 5000): Promise<{ ok: b
   });
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   const url = process.env.DATABASE_URL;
   if (!url) {
     return NextResponse.json({ hasUrl: false }, { status: 500 });
   }
   const parsed = new URL(url.replace(/^postgres:\/\//, 'postgresql://'));
-  const host = parsed.hostname;
-  const port = Number(parsed.port || 5432);
+  const overrideHost = new URL(req.url).searchParams.get('host');
+  const overridePort = new URL(req.url).searchParams.get('port');
+  const host = overrideHost || parsed.hostname;
+  const port = Number(overridePort || parsed.port || 5432);
 
   const report: Record<string, unknown> = {
     node: process.version,
-    host,
-    port,
+    envHost: parsed.hostname,
+    envPort: Number(parsed.port || 5432),
+    testedHost: host,
+    testedPort: port,
     user: parsed.username,
     params: Object.fromEntries(parsed.searchParams.entries()),
     hasPgbouncerParam: parsed.searchParams.get('pgbouncer') === 'true',
@@ -46,6 +50,10 @@ export async function GET() {
   }
 
   report.tcp = await tcpProbe(host, port);
+
+  if (overrideHost || overridePort) {
+    return NextResponse.json(report, { status: 200 });
+  }
 
   try {
     await prisma.$queryRaw`select 1 as ok`;
