@@ -6,7 +6,6 @@ type MenuItem = { id: string; label: string; url: string; parentId: string | nul
 
 type PublicNavProps = {
   items: MenuItem[];
-  dashboardLabel: string;
   menuLabel: string;
   closeLabel: string;
   toggleLabel: string;
@@ -22,8 +21,8 @@ export function MenuTree({ items, parentId, toggleLabel }: { items: MenuItem[]; 
   const children = items.filter(i => i.parentId === parentId);
   return children.length ? <div className="menu-level">{children.map(item => <MenuItemNode key={item.id} item={item} items={items} toggleLabel={toggleLabel} />)}</div> : null;
 }
-export function PublicNav({ items, dashboardLabel, menuLabel, closeLabel, toggleLabel }: PublicNavProps) {
+export function PublicNav({ items, menuLabel, closeLabel, toggleLabel }: PublicNavProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   useEffect(() => { const close = (event: KeyboardEvent) => { if (event.key === 'Escape') { setDrawerOpen(false); window.dispatchEvent(new Event('public-nav-close-submenus')); } }; document.addEventListener('keydown', close); return () => document.removeEventListener('keydown', close); }, []);
-  return <><button type="button" className="nav-menu-button" aria-expanded={drawerOpen} aria-controls="public-navigation" onClick={() => setDrawerOpen(value => !value)}>{menuLabel}</button><div className={`nav-drawer${drawerOpen ? ' is-open' : ''}`} id="public-navigation"><button type="button" className="nav-close" aria-label={closeLabel} onClick={() => setDrawerOpen(false)}>×</button><div className="menu"><MenuTree items={items} parentId={null} toggleLabel={toggleLabel} /><Link href="/dashboard">{dashboardLabel}</Link></div></div>{drawerOpen && <button type="button" className="nav-overlay" aria-label={closeLabel} onClick={() => setDrawerOpen(false)} />}</>;
+  return <><button type="button" className="nav-menu-button" aria-expanded={drawerOpen} aria-controls="public-navigation" onClick={() => setDrawerOpen(value => !value)}>{menuLabel}</button><div className={`nav-drawer${drawerOpen ? ' is-open' : ''}`} id="public-navigation"><button type="button" className="nav-close" aria-label={closeLabel} onClick={() => setDrawerOpen(false)}>×</button><div className="menu"><MenuTree items={items} parentId={null} toggleLabel={toggleLabel} /></div></div>{drawerOpen && <button type="button" className="nav-overlay" aria-label={closeLabel} onClick={() => setDrawerOpen(false)} />}</>;
 }

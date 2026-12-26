@@ -11,10 +11,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   const settings = await prisma.settings.findUnique({ where: { id: 'default' } });
   const where = { status: 'PUBLISHED' as const, OR: [{ title: { contains: q, mode: 'insensitive' as const } }, { content: { contains: q, mode: 'insensitive' as const } }] };
   const [posts, total] = await Promise.all([
-    prisma.post.findMany({ where, include: { author: true, category: true }, orderBy: { publishedAt: 'desc' }, skip: (page-1)*take, take }),
+    prisma.post.findMany({ where, include: { author: true, category: true }, orderBy: { publishedAt: 'desc' }, skip: (page - 1) * take, take }),
     prisma.post.count({ where })
   ]);
-  const pages = Math.ceil(total/take);
+  const pages = Math.ceil(total / take);
   const qs = encodeURIComponent(q);
   const lang = (settings?.siteLanguage || 'en') as 'en' | 'id';
   const t = (key: string) => getTranslation(lang, key);
@@ -22,121 +22,58 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   const heroMediaUrl = settings?.heroMediaUrl || '';
   const heroMediaType = settings?.heroMediaType || 'image';
   const heroOverlayOpacity = settings?.heroOverlayOpacity ?? 0.5;
+
   return <>
-    <header className="hero-header" style={{ position: 'relative', overflow: 'hidden', marginBottom: '2rem', marginTop: '5px', zIndex: 1 }}>
+    <section className="hero" style={{ '--hero-opacity': heroOverlayOpacity } as React.CSSProperties}>
       {heroMediaUrl && heroMediaType === 'image' && (
-        <img
-          src={heroMediaUrl}
-          alt=""
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 0,
-            borderRadius: 0,
-          }}
-        />
+        <img className="hero-media" src={heroMediaUrl} alt="" />
       )}
       {heroMediaUrl && heroMediaType === 'video' && (
-        <video
-          src={heroMediaUrl}
-          autoPlay
-          loop
-          muted
-          playsInline
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 0,
-            borderRadius: 0,
-          }}
-        />
+        <video className="hero-media" src={heroMediaUrl} autoPlay loop muted playsInline />
       )}
-      {heroMediaUrl && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'rgba(0,0,0,' + heroOverlayOpacity + ')',
-            zIndex: 1,
-            borderRadius: 0,
-          }}
-        />
-      )}
-      <div className="container" style={{ position: 'relative', zIndex: 2, paddingTop: '4rem', paddingBottom: '4rem' }}>
-        <div style={{ maxWidth: '700px' }}>
-          <h1 style={{ color: 'white', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, marginBottom: '1rem', textShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
-            {settings?.homeHeadline || t('homeHeadline')}
-          </h1>
-          {settings?.homeSubtitle && (
-            <p style={{ color: 'white', fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', marginBottom: '2rem', opacity: 0.95, textShadow: '0 1px 4px rgba(0,0,0,0.3)' }}>
-              {settings.homeSubtitle}
-            </p>
+      {heroMediaUrl && <div className="hero-overlay" aria-hidden="true" />}
+      <div className="container hero-inner">
+        <h1>{settings?.homeHeadline || t('homeHeadline')}</h1>
+        {settings?.homeSubtitle && <p>{settings.homeSubtitle}</p>}
+        <form className="hero-search" role="search">
+          <input name="q" defaultValue={q} placeholder={t('searchPlaceholder')} aria-label={t('searchPlaceholder')} />
+          <button type="submit">{t('search')}</button>
+        </form>
+      </div>
+    </section>
+
+    <div className="container home-body">
+      <div className="content-grid">
+        <div>
+          <div className="post-grid">
+            {posts.map(p => (
+              <article className="post-card" key={p.id}>
+                {p.imageUrl && <img className="post-card-media" src={p.imageUrl} alt={p.title} loading="lazy" />}
+                <div className="post-card-body">
+                  {p.category
+                    ? <Link className="post-badge" href={`/category/${p.category.slug}`}>{p.category.name}</Link>
+                    : <span className="post-badge">{t('general')}</span>}
+                  <h2><Link href={`/${p.slug}`}>{p.title}</Link></h2>
+                  <p className="post-meta">
+                    <span>{p.author.name || p.author.email}</span>
+                    {p.publishedAt && <><span>·</span><span>{fmt.format(p.publishedAt)}</span></>}
+                  </p>
+                  <p className="post-excerpt">{p.excerpt || p.content.slice(0, 150)}...</p>
+                  <Link className="post-readmore" href={`/${p.slug}`}>{settings?.homeCtaLabel || t('homeCtaLabel')} →</Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          {!posts.length && <p className="muted">{t('noPostsFound')}</p>}
+          {(page > 1 || page < pages) && (
+            <nav className="pagination" aria-label="Pagination">
+              {page > 1 && <Link className="button secondary" href={`/?page=${page - 1}&q=${qs}`}>← {t('previous')}</Link>}
+              {page < pages && <Link className="button" href={`/?page=${page + 1}&q=${qs}`}>{t('next')} →</Link>}
+            </nav>
           )}
-          <form style={{ display: 'flex', gap: '0.5rem', maxWidth: '380px' }}>
-            <input
-              name="q"
-              defaultValue={q}
-              placeholder={t('searchPlaceholder')}
-              style={{
-                flex: 1,
-                padding: '0.75rem 1rem',
-                border: 'none',
-                borderRadius: 0,
-                fontSize: '1rem',
-                background: 'rgba(255,255,255,0.95)',
-                color: '#1f2937',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-              }}
-            />
-            <button
-              type="submit"
-              style={{
-                padding: '0.75rem 1.5rem',
-                background: 'var(--primary)',
-                color: 'white',
-                border: 'none',
-                borderRadius: 0,
-                fontSize: '1rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-                transition: 'background 0.2s',
-              }}
-            >
-              {t('search')}
-            </button>
-          </form>
         </div>
+        <PopularPosts title={t('popularPosts')} viewsLabel={t('views')} />
       </div>
-    </header>
-    <div className="page-layout">
-      <div>
-        <div className="grid">
-          {posts.map(p=><article className="card" key={p.id} style={{display:'flex',gap:'1rem',alignItems:'center'}}>
-            {p.imageUrl && <img src={p.imageUrl} alt={p.title} style={{width:180,height:100,objectFit:'cover',borderRadius:0,flexShrink:0}} />}
-            <div style={{flex:1,minWidth:0}}>
-              <p className="muted">{p.category ? <Link href={`/category/${p.category.slug}`}>{p.category.name}</Link> : t('general')} · {p.author.name || p.author.email}{p.publishedAt && ` · ${t('publishedOn')} ${fmt.format(p.publishedAt)}`}</p>
-              <h2><Link href={`/${p.slug}`}>{p.title}</Link></h2>
-              <p>{p.excerpt || p.content.slice(0,150)}...</p>
-              <Link className="button" href={`/${p.slug}`}>{settings?.homeCtaLabel || t('homeCtaLabel')}</Link>
-            </div>
-          </article>)}
-        </div>
-        {!posts.length && <p>{t('noPostsFound')}</p>}
-        <p>
-          {page>1 && <Link className="button secondary" href={`/?page=${page-1}&q=${qs}`}>← {t('previous')}</Link>}
-          {' '}
-          {page<pages && <Link className="button" href={`/?page=${page+1}&q=${qs}`}>{t('next')} →</Link>}
-        </p>
-      </div>
-      <PopularPosts title={t('popularPosts')} viewsLabel={t('views')} />
     </div>
   </>;
 }

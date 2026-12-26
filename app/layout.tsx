@@ -26,14 +26,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
               <Link className="brand" href="/" title={settings?.siteDescription}>{brand}</Link>
               <PublicNav
                 items={menu}
-                dashboardLabel={t('dashboard')}
                 menuLabel={t('menu')}
                 closeLabel={t('closeMenu')}
                 toggleLabel={t('toggleSubmenu')}
               />
             </nav>
           </header>
-          <main className="container">{children}</main>
+          <main className="site-main">{children}</main>
           <footer>
             <div className="container" dangerouslySetInnerHTML={{ __html: footerHtml }} />
           </footer>

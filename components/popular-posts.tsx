@@ -10,13 +10,16 @@ export async function PopularPosts({ title, viewsLabel }: { title: string; views
   });
   if (!posts.length) return null;
   return (
-    <aside className="card">
-      <h3>{title}</h3>
-      <ol style={{ paddingLeft: '1.25rem', margin: 0 }}>
+    <aside className="widget" aria-label={title}>
+      <h3 className="widget-title">{title}</h3>
+      <ol className="popular-list">
         {posts.map((p, i) => (
-          <li key={p.id} style={{ marginBottom: '.5rem' }}>
-            <Link href={`/${p.slug}`}>{p.title}</Link>
-            <small className="muted" style={{ display: 'block' }}>{p.viewCount} {viewsLabel}</small>
+          <li key={p.id}>
+            <span className="popular-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <Link className="popular-link" href={`/${p.slug}`}>{p.title}</Link>
+              <small className="popular-views">{p.viewCount} {viewsLabel}</small>
+            </div>
           </li>
         ))}
       </ol>

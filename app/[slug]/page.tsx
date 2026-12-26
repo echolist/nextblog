@@ -21,21 +21,25 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const fmt = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'medium' });
 
   return (
-    <div className="page-layout">
-      <article className="card">
-        <p className="muted">
-          {post.category ? <Link href={`/category/${post.category.slug}`}>{post.category.name}</Link> : t('general')} ·
-          {post.author.name || post.author.email}
-          {post.publishedAt && ` · ${t('publishedOn')} ${fmt.format(post.publishedAt)}`}
-        </p>
-        <h1>{post.title}</h1>
-        {post.imageUrl && (
-          <img src={post.imageUrl} alt={post.title} style={{ maxWidth: '100%', height: 'auto', borderRadius: 0, marginBottom: '1rem' }} />
-        )}
-        <div style={{ whiteSpace: 'pre-wrap' }}>{post.content}</div>
-        <aside aria-label={t('advertisement')} dangerouslySetInnerHTML={{ __html: settings?.adsenseCode || '' }} />
-      </article>
-      <PopularPosts title={t('popularPosts')} viewsLabel={t('views')} />
+    <div className="container">
+      <div className="post-layout">
+        <article className="post-single">
+          <p className="post-meta">
+            {post.category
+              ? <Link className="post-badge" href={`/category/${post.category.slug}`}>{post.category.name}</Link>
+              : <span className="post-badge">{t('general')}</span>}
+            <span>{post.author.name || post.author.email}</span>
+            {post.publishedAt && <><span>·</span><span>{t('publishedOn')} {fmt.format(post.publishedAt)}</span></>}
+          </p>
+          <h1>{post.title}</h1>
+          {post.imageUrl && (
+            <img className="post-featured" src={post.imageUrl} alt={post.title} />
+          )}
+          <div className="post-content">{post.content}</div>
+          <aside aria-label={t('advertisement')} dangerouslySetInnerHTML={{ __html: settings?.adsenseCode || '' }} />
+        </article>
+        <PopularPosts title={t('popularPosts')} viewsLabel={t('views')} />
+      </div>
     </div>
   );
 }

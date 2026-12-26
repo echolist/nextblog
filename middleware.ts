@@ -26,7 +26,7 @@ export async function middleware(req: NextRequest) {
   if (isProtected) {
     const payload = await verifyAuth(req);
     if (!payload) {
-      const returnTo = new URL(path, req.url).toString().substring(req.url.length - path.length - 1);
+      const returnTo = `${path}${req.nextUrl.search}`;
       return NextResponse.redirect(new URL(`/login?returnTo=${encodeURIComponent(returnTo)}`, req.url));
     }
   }

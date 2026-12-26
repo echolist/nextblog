@@ -22,7 +22,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         {user.role === 'ADMIN' && <><Link href="/dashboard/menu">{t('menu')}</Link><Link href="/dashboard/settings">{t('settings')}</Link></>}
         <LogoutButton />
       </nav>
-      {children}
+      <div className="container dashboard-container">{children}</div>
     </LanguageProvider>
   );
 }
