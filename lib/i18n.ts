@@ -14,6 +14,16 @@ export const en = {
     heroSection: 'Hero section', heroMediaUrl: 'Hero media URL', heroMediaType: 'Hero media type', heroMediaTypeImage: 'Image', heroMediaTypeVideo: 'Video', heroOverlayOpacity: 'Hero overlay opacity',
     closeMenu: 'Close menu', toggleSubmenu: 'Toggle {label} submenu',
   popularPosts: 'Popular posts', views: 'views', publishedOn: 'Published on',
+  notFoundTitle: 'Page Not Found', notFoundBody: 'Oops! The page you are looking for might be missing, moved, or never existed.', notFoundHome: 'Back to home', notFoundSuggest: 'Popular posts', notFoundNote: 'Good things await...', notFoundSearch: 'Search',
+  editorBold: 'Bold', editorItalic: 'Italic', editorStrike: 'Strikethrough', editorHighlight: 'Highlight', editorHeading: 'Heading',
+  editorList: 'Bullet list', editorNumbered: 'Numbered list', editorQuote: 'Quote', editorCode: 'Inline code', editorCodeBlock: 'Code block',
+  editorLink: 'Link', editorImage: 'Image', editorVideo: 'Video', editorTable: 'Table', editorSize: 'Font size', editorSizeSmall: 'Small', editorSizeNormal: 'Normal', editorSizeLarge: 'Large',
+  editorWrite: 'Write', editorPreview: 'Preview', editorSplit: 'Split view', editorWords: 'words', editorChars: 'characters',
+  editorUrl: 'Link URL', editorAlt: 'Alt text (optional)', editorLinkText: 'Link text (optional)', editorInsert: 'Insert',
+  editorMediaHint: 'Paste a URL — files are not uploaded, the media stays hosted where the link points.',
+  slugHint: 'URL segment, auto-generated from the title when left empty.',
+  excerptHint: 'Short summary shown on cards and in search results.',
+  mediaLinkHint: 'Link only — images and videos are not uploaded, paste the hosted URL.',
 } as const;
 
 export const id: Record<TranslationKey, string> = {
@@ -30,6 +40,16 @@ export const id: Record<TranslationKey, string> = {
     heroSection: 'Bagian hero', heroMediaUrl: 'URL media hero', heroMediaType: 'Tipe media hero', heroMediaTypeImage: 'Gambar', heroMediaTypeVideo: 'Video', heroOverlayOpacity: 'Opasitas overlay hero',
     closeMenu: 'Tutup navigasi', toggleSubmenu: 'Buka/tutup submenu {label}',
   popularPosts: 'Postingan populer', views: 'dilihat', publishedOn: 'Diterbitkan pada',
+  notFoundTitle: 'Halaman tidak ditemukan', notFoundBody: 'Ups! Halaman yang Anda cari mungkin sudah dipindahkan, dihapus, atau tidak pernah ada.', notFoundHome: 'Kembali ke beranda', notFoundSuggest: 'Artikel populer', notFoundNote: 'Hal-hal baik menanti...', notFoundSearch: 'Cari',
+  editorBold: 'Tebal', editorItalic: 'Miring', editorStrike: 'Coret', editorHighlight: 'Sorot', editorHeading: 'Judul',
+  editorList: 'Daftar poin', editorNumbered: 'Daftar bernomor', editorQuote: 'Kutipan', editorCode: 'Kode inline', editorCodeBlock: 'Blok kode',
+  editorLink: 'Tautan', editorImage: 'Gambar', editorVideo: 'Video', editorTable: 'Tabel', editorSize: 'Ukuran huruf', editorSizeSmall: 'Kecil', editorSizeNormal: 'Normal', editorSizeLarge: 'Besar',
+  editorWrite: 'Tulis', editorPreview: 'Pratinjau', editorSplit: 'Tampilan belah', editorWords: 'kata', editorChars: 'karakter',
+  editorUrl: 'URL tautan', editorAlt: 'Teks alternatif (opsional)', editorLinkText: 'Teks tautan (opsional)', editorInsert: 'Sisipkan',
+  editorMediaHint: 'Tempel URL — berkas tidak diunggah, media tetap di host tujuan.',
+  slugHint: 'Segmen URL, dibuat otomatis dari judul bila dikosongkan.',
+  excerptHint: 'Ringkasan singkat untuk kartu dan hasil pencarian.',
+  mediaLinkHint: 'Hanya tautan — gambar dan video tidak diunggah, tempel URL-nya.',
 };
 
 export const translations = { en, id };

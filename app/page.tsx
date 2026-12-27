@@ -24,7 +24,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   const heroOverlayOpacity = settings?.heroOverlayOpacity ?? 0.5;
 
   return <>
-    <section className="hero" style={{ '--hero-opacity': heroOverlayOpacity } as React.CSSProperties}>
+    <section className="hero" id="search" style={{ '--hero-opacity': heroOverlayOpacity } as React.CSSProperties}>
       {heroMediaUrl && heroMediaType === 'image' && (
         <img className="hero-media" src={heroMediaUrl} alt="" />
       )}
