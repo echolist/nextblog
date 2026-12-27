@@ -4,18 +4,11 @@ import fs from 'node:fs';
 import { resolveBaseUrl } from '../lib/sitemap-data.ts';
 
 const read = path => fs.readFileSync(path, 'utf8');
-const TOKEN = 'sfxZY61lT5PYC_xy8RvzswJw9FX82rupkiPSTTxZpDw';
 
-test('Google verification HTML file exists with exact token content', () => {
-  const path = `public/google-site-verification=${TOKEN}.html`;
+test('Google verification HTML file exists with exact GSC content', () => {
+  const path = 'public/google87cd4bedcbc8b7fc.html';
   assert.ok(fs.existsSync(path), path);
-  assert.equal(read(path).trim(), `google-site-verification=${TOKEN}`);
-});
-
-test('layout metadata renders the google-site-verification meta tag', () => {
-  const layout = read('app/layout.tsx');
-  assert.match(layout, /verification:\s*\{\s*google:\s*'sfxZY61lT5PYC_xy8RvzswJw9FX82rupkiPSTTxZpDw'\s*\}/);
-  assert.match(layout, /generateMetadata/);
+  assert.equal(read(path), 'google-site-verification: google87cd4bedcbc8b7fc.html');
 });
 
 test('sitemap, robots and sitemap.json routes share lib/sitemap-data', () => {
