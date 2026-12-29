@@ -13,7 +13,7 @@ export const en = {
   homeHeadline: 'Blog', homeSubtitle: '', homeCtaLabel: 'Read', searchPlaceholder: 'Search articles...', search: 'Search', previous: 'Previous', next: 'Next', noPostsFound: 'No posts found.', general: 'General', read: 'Read', advertisement: 'Advertisement', publishedPostsIn: 'Published posts in',
     heroSection: 'Hero section', heroMediaUrl: 'Hero media URL', heroMediaType: 'Hero media type', heroMediaTypeImage: 'Image', heroMediaTypeVideo: 'Video', heroOverlayOpacity: 'Hero overlay opacity',
     closeMenu: 'Close menu', toggleSubmenu: 'Toggle {label} submenu',
-  popularPosts: 'Popular posts', views: 'views', publishedOn: 'Published on',
+  popularPosts: 'Popular posts', views: 'views', publishedOn: 'Published on', share: 'Share:',
   notFoundTitle: 'Page Not Found', notFoundBody: 'Oops! The page you are looking for might be missing, moved, or never existed.', notFoundHome: 'Back to home', notFoundSuggest: 'Popular posts', notFoundNote: 'Good things await...', notFoundSearch: 'Search',
   editorBold: 'Bold', editorItalic: 'Italic', editorStrike: 'Strikethrough', editorHighlight: 'Highlight', editorHeading: 'Heading',
   editorList: 'Bullet list', editorNumbered: 'Numbered list', editorQuote: 'Quote', editorCode: 'Inline code', editorCodeBlock: 'Code block',
@@ -24,6 +24,7 @@ export const en = {
   slugHint: 'URL segment, auto-generated from the title when left empty.',
   excerptHint: 'Short summary shown on cards and in search results.',
   mediaLinkHint: 'Link only — images and videos are not uploaded, paste the hosted URL.',
+  filter: 'Filter', resetFilters: 'Reset', allStatuses: 'All statuses', allCategories: 'All categories', allAuthors: 'All authors', author: 'Author', date: 'Date', actions: 'Actions', perPage: 'Per page', showingPosts: 'Showing {from}–{to} of {total}', deletePostConfirm: 'Delete this post? This cannot be undone.', view: 'View',
 } as const;
 
 export const id: Record<TranslationKey, string> = {
@@ -39,7 +40,7 @@ export const id: Record<TranslationKey, string> = {
   homeHeadline: 'Blog', homeSubtitle: '', homeCtaLabel: 'Baca', searchPlaceholder: 'Cari artikel...', search: 'Cari', previous: 'Sebelumnya', next: 'Berikutnya', noPostsFound: 'Artikel tidak ditemukan.', general: 'Umum', read: 'Baca', advertisement: 'Iklan', publishedPostsIn: 'Artikel terbit dalam',
     heroSection: 'Bagian hero', heroMediaUrl: 'URL media hero', heroMediaType: 'Tipe media hero', heroMediaTypeImage: 'Gambar', heroMediaTypeVideo: 'Video', heroOverlayOpacity: 'Opasitas overlay hero',
     closeMenu: 'Tutup navigasi', toggleSubmenu: 'Buka/tutup submenu {label}',
-  popularPosts: 'Postingan populer', views: 'dilihat', publishedOn: 'Diterbitkan pada',
+  popularPosts: 'Postingan populer', views: 'dilihat', publishedOn: 'Diterbitkan pada', share: 'Bagikan:',
   notFoundTitle: 'Halaman tidak ditemukan', notFoundBody: 'Ups! Halaman yang Anda cari mungkin sudah dipindahkan, dihapus, atau tidak pernah ada.', notFoundHome: 'Kembali ke beranda', notFoundSuggest: 'Artikel populer', notFoundNote: 'Hal-hal baik menanti...', notFoundSearch: 'Cari',
   editorBold: 'Tebal', editorItalic: 'Miring', editorStrike: 'Coret', editorHighlight: 'Sorot', editorHeading: 'Judul',
   editorList: 'Daftar poin', editorNumbered: 'Daftar bernomor', editorQuote: 'Kutipan', editorCode: 'Kode inline', editorCodeBlock: 'Blok kode',
@@ -50,6 +51,7 @@ export const id: Record<TranslationKey, string> = {
   slugHint: 'Segmen URL, dibuat otomatis dari judul bila dikosongkan.',
   excerptHint: 'Ringkasan singkat untuk kartu dan hasil pencarian.',
   mediaLinkHint: 'Hanya tautan — gambar dan video tidak diunggah, tempel URL-nya.',
+  filter: 'Filter', resetFilters: 'Atur ulang', allStatuses: 'Semua status', allCategories: 'Semua kategori', allAuthors: 'Semua penulis', author: 'Penulis', date: 'Tanggal', actions: 'Aksi', perPage: 'Per halaman', showingPosts: 'Menampilkan {from}–{to} dari {total}', deletePostConfirm: 'Hapus artikel ini? Tindakan ini tidak dapat dibatalkan.', view: 'Lihat',
 };
 
 export const translations = { en, id };

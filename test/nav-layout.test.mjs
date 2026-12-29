@@ -18,6 +18,12 @@ test('the dropdown panel shares the header bottom line instead of floating as a 
   assert.match(css, /\.menu-submenu \{[\s\S]*border: 1px solid var\(--line\); border-top: 0;/);
 });
 
+test('submenu rows fill the panel width so hover and click cover the whole line', () => {
+  assert.match(css, /\.menu-submenu \.menu-item-row \{ display: flex; width: 100%; \}/);
+  assert.match(css, /\.menu-submenu \.menu-item-row > a \{ flex: 1; min-width: 0; \}/);
+  assert.match(css, /\.menu-submenu \.menu-item-group \{[^}]*display: block; \}/);
+});
+
 test('the dropdown arrow is a chevron svg bound to the label as one item', () => {
   assert.match(nav, /<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"/);
   assert.equal(nav.includes('>▾<'), false, 'text triangle replaced by the chevron svg');

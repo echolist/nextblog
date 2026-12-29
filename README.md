@@ -93,7 +93,7 @@ Roles are ordered `ADMIN` > `EDITOR` > `AUTHOR`:
 
 ### Dashboard
 
-- `/dashboard` — authenticated post overview.
+- `/dashboard` — WordPress-style posts list: search (title/slug), status/category/author filters, and pagination (10/20/50 per page) kept in URL query params; row actions Edit/View/Delete. Pure filter logic in `lib/post-filters.ts`, covered by `test/dashboard-posts-list.test.mjs`.
 - `/dashboard/posts/new` and `/dashboard/posts/<id>` — create/edit/delete posts with draft, published, and scheduled statuses, excerpts, images, categories, and author ownership.
 - `/dashboard/pages/new` and `/dashboard/pages/<id>` — create/edit/delete pages with draft, published, and scheduled statuses.
 - `/dashboard/categories` — category CRUD (ADMIN/EDITOR).
@@ -110,4 +110,4 @@ All privileged API operations require the authenticated role described above.
 
 ## Verified repository commands
 
-Verified against `package.json`, `docker-compose.yml`, Prisma schema/migration, and the actual route tree. `npm test` passes all 11 tests. `npm run build` completes successfully. Database migration and seed were **not** run here because Docker Desktop was unavailable; run them locally after starting Docker Desktop and configuring `.env`.
+Verified against `package.json`, `docker-compose.yml`, Prisma schema/migration, and the actual route tree. `npm test` passes all 93 tests. `npx tsc --noEmit` exits 0. `npm run build` completes successfully. Database migration and seed were **not** run here because Docker Desktop was unavailable; run them locally after starting Docker Desktop and configuring `.env`.
