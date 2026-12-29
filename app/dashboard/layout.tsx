@@ -19,6 +19,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <Link href="/dashboard">{t('dashboard')}</Link>
         <Link href="/dashboard/posts/new">{t('newPost')}</Link>
         {user.role !== 'AUTHOR' && <Link href="/dashboard/categories">{t('categories')}</Link>}
+        {user.role !== 'AUTHOR' && <Link href="/dashboard/comments">{t('comments')}</Link>}
         {user.role === 'ADMIN' && <><Link href="/dashboard/menu">{t('menu')}</Link><Link href="/dashboard/settings">{t('settings')}</Link></>}
         <LogoutButton />
       </nav>
