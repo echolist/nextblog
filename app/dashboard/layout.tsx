@@ -6,6 +6,8 @@ import { prisma } from '@/lib/prisma';
 import { getTranslation } from '@/lib/i18n';
 import { LanguageProvider } from '@/lib/language-provider';
 
+export const dynamic = 'force-dynamic';
+
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await getAuth();
   if (!user) redirect('/login');
