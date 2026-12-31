@@ -11,6 +11,9 @@ import { buildCommentTree } from '@/lib/comments';
 import { createCsrfToken } from '@/lib/csrf';
 import { headers } from 'next/headers';
 import { resolveBaseUrl, originFromHeaders } from '@/lib/sitemap-data';
+
+export const revalidate = 60;
+
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params,post=await prisma.post.findFirst({where:{slug,status:'PUBLISHED'}});return {title:post?.ogTitle||post?.title,description:post?.ogDescription||post?.metaDescription||undefined,keywords:post?.keywords,alternates:post?.canonicalUrl?{canonical:post.canonicalUrl}:undefined,openGraph:{title:post?.ogTitle||post?.title,description:post?.ogDescription||post?.metaDescription||undefined,images:post?.ogImage?[post.ogImage]:undefined}}}
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

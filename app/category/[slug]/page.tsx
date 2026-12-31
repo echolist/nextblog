@@ -5,6 +5,8 @@ import { prisma } from '@/lib/prisma';
 import { getTranslation } from '@/lib/i18n';
 import { PopularPosts } from '@/components/popular-posts';
 
+export const revalidate = 60;
+
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ page?: string }> };
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {

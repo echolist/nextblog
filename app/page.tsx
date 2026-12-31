@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { getTranslation } from '@/lib/i18n';
 import { PopularPosts } from '@/components/popular-posts';
 
+export const revalidate = 60;
+
 export default async function Home({ searchParams }: { searchParams: Promise<{ page?: string; q?: string }> }) {
   const { page: pageParam, q = '' } = await searchParams;
   const parsedPage = Number(pageParam || 1);
